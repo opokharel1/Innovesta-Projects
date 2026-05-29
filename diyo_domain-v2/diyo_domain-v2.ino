@@ -10,7 +10,7 @@ const int relayPin1 = D1;
 const int relayPin2 = D2;
 bool relaysActive = false;
 unsigned long relayOnTime = 0;
-const unsigned long RELAY_DURATION = 30000;
+const unsigned long RELAY_DURATION = 15000;
 
 const String baseStyle =
   "<style>"
@@ -136,7 +136,7 @@ void handleRoot() {
 // ========== ON PAGE ==========
 void handleOn() {
   if (!relaysActive) {
-    Serial.println("Turning on both relays for 30 seconds");
+    Serial.println("Turning on both relays for 15 seconds");
     digitalWrite(relayPin1, HIGH);
     digitalWrite(relayPin2, HIGH);
     relaysActive = true;
@@ -148,15 +148,15 @@ void handleOn() {
                   "</head><body>"
                   + onSVG +
                   "<h2>Lighting the lamp...</h2>"
-                  "<p>Turning off in <span id='c'>30</span> seconds...</p>"
+                  "<p>Turning off in <span id='c'15</span> seconds...</p>"
                   "<a href='/off' class='btn btn-r'>Turn Off Now</a>"
                   "<script>"
-                  "let n=30;"
+                  "let n=15;"
                   "let iv=setInterval(()=>{"
                   "n--;if(n>=0)document.getElementById('c').textContent=n;"
                   "else clearInterval(iv);"
                   "},1000);"
-                  "setTimeout(()=>window.location.href='/',30000);"
+                  "setTimeout(()=>window.location.href='/',15000);"
                   "</script>"
                   "</body></html>";
     server.send(200, "text/html", html);
@@ -223,7 +223,7 @@ void loop() {
   server.handleClient();
 
   if (relaysActive && millis() - relayOnTime >= RELAY_DURATION) {
-    Serial.println("Turning off both relays after 30 seconds");
+    Serial.println("Turning off both relays after 15 seconds");
     digitalWrite(relayPin1, LOW);
     digitalWrite(relayPin2, LOW);
     relaysActive = false;
